@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: inkspace_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inkspace_user
+      POSTGRES_PASSWORD: inkspace_dev_password
+      POSTGRES_DB: inkspace
+    ports:
+      - "5432:5432"
+    volumes:
+      - inkspace_pgdata:/var/lib/postgresql/data
+
+volumes:
+  inkspace_pgdata:
